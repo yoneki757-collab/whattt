@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplop Horor Fix</title>
+    <style>
+        body {
+            background-color: #050505;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Container utama */
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+        }
+
+        /* Bagian Belakang Amplop */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #1a0000; /* Merah sangat gelap */
+            z-index: 1;
+        }
+
+        /* Surat (Tersembunyi di balik Front) */
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background-color: #b0b0b0;
+            z-index: 2; /* Di atas Back, tapi di bawah Front */
+            transition: transform 0.8s ease;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #440000;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* Saku Depan (Menutupi surat secara total) */
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #2b0000;
+            /* Membuat bentuk saku dengan clip-path agar surat terlihat saat naik */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 0 0);
+            z-index: 4; /* Di depan surat */
+            border: 1px solid #1a0000;
+        }
+
+        /* Penutup Atas (Flap) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 120px solid #3d0000;
+            z-index: 5; /* Paling depan */
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        /* --- Animasi Buka --- */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0; /* Pindah ke belakang saat terbuka */
+        }
+
+        .envelope-container.open .letter {
+            transform: translateY(-120px); /* Surat naik ke atas */
+            z-index: 6; /* Surat jadi paling depan setelah keluar */
+        }
+
+        /* Tombol */
+        .btns { margin-top: 150px; display: flex; gap: 15px; }
+        button {
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            background: #330000;
+            border-radius: 4px;
+        }
+        .btn-open:hover { background: #800000; box-shadow: 0 0 10px #ff0000; }
+        .btn-close { background: #111; }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container" id="env">
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="letter">
+            <h4 style="margin:0">HAIIIII</h4>
+            <hr>
+            <p style="font-size: 14px;">yang baca kaya monyetttt.....</p>
+        </div>
+        <div class="envelope-back"></div>
+    </div>
+
+    <div class="btns">
+        <button class="btn-open" onclick="document.getElementById('env').classList.add('open')">BUKA</button>
+        <button class="btn-close" onclick="document.getElementById('env').classList.remove('open')">TUTUP</button>
+    </div>
+
+</body>
+</html>
